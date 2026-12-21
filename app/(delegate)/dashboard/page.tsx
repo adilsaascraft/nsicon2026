@@ -10,19 +10,18 @@ import {
   CheckCircle2,
   Clock3,
   Download,
-  ExternalLink,
   FileCheck2,
   FileText,
   Loader2,
   LockKeyhole,
   LogOut,
   Mail,
+  MapPin,
   Phone,
   RefreshCw,
   ShieldCheck,
   Sparkles,
   UserRound,
-  X,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -95,7 +94,6 @@ const MOTION_CSS = `
 export default function DelegateDashboardPage() {
   const router = useRouter();
   const logout = useDelegateAuthStore((state) => state.logout);
-  const [isCmeNoticeOpen, setIsCmeNoticeOpen] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [initialLoading, setInitialLoading] = useState(true);
@@ -155,49 +153,6 @@ export default function DelegateDashboardPage() {
     void load();
   }, [load]);
 
-
-  useEffect(() => {
-    if (initialLoading) return;
-
-    // Do not show the announcement when the user is not authenticated.
-    if (!getAccessToken()) return;
-
-    const dismissed = sessionStorage.getItem("cme-notice-dismissed");
-
-    if (!dismissed) {
-      setIsCmeNoticeOpen(true);
-    }
-  }, [initialLoading]);
-
-  const handleCloseCmeNotice = () => {
-    sessionStorage.setItem("cme-notice-dismissed", "true");
-    setIsCmeNoticeOpen(false);
-  };
-
-
-
-  useEffect(() => {
-    if (!isCmeNoticeOpen) return;
-
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        handleCloseCmeNotice();
-      }
-    };
-
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isCmeNoticeOpen]);
 
   const downloaded = useMemo(
     () => certificates.filter((item) => item.isDownloaded).length,
@@ -290,131 +245,6 @@ export default function DelegateDashboardPage() {
     <main className="min-h-screen bg-[#f7f6f2] text-[#17243b]">
       <style>{MOTION_CSS}</style>
 
-      {/* CME CREDIT POINT ANNOUNCEMENT */}
-      {isCmeNoticeOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#101b35]/70 p-3 backdrop-blur-sm sm:p-6"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              handleCloseCmeNotice();
-            }
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cme-notice-title"
-            aria-describedby="cme-notice-description"
-            className="relative my-auto w-full max-w-md overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.3)] sm:rounded-[28px]"
-          >
-            {/* Decorative header */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#142139] via-[#1e304d] to-[#304766] px-6 pb-8 pt-8 text-white sm:px-8 sm:pb-9 sm:pt-9">
-              <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full border border-[#e8c77b]/15" />
-              <div className="pointer-events-none absolute -right-7 -top-12 size-36 rounded-full border border-[#e8c77b]/15" />
-
-              {/* Close button */}
-              <button
-                type="button"
-                onClick={handleCloseCmeNotice}
-                aria-label="Close announcement"
-                className="absolute right-4 top-4 z-20 grid size-9 place-items-center rounded-full border border-white/15 bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c77b] sm:right-5 sm:top-5"
-              >
-                <X className="size-4" />
-              </button>
-
-              <div className="relative z-10">
-                <div className="mb-5 grid size-14 place-items-center rounded-2xl border border-[#e8c77b]/25 bg-[#e8c77b]/10 text-[#e8c77b] shadow-lg shadow-black/10">
-                  <Award className="size-7" strokeWidth={1.7} />
-                </div>
-
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#e8c77b]/25 bg-[#e8c77b]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f0d99e]">
-                  <Sparkles className="size-3" />
-                  Important Announcement
-                </span>
-
-                <h2
-                  id="cme-notice-title"
-                  className="mt-5 max-w-sm text-[25px] font-bold leading-tight tracking-tight text-white sm:text-[30px]"
-                >
-                  CME Credit Point Certificate
-                </h2>
-
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  An important update regarding your CME credit point certificate.
-                </p>
-              </div>
-
-              <div className="pointer-events-none absolute -bottom-12 -left-10 size-32 rounded-full bg-[#d8b36b]/10 blur-3xl" />
-            </div>
-
-            {/* Content */}
-            <div className="px-6 py-6 sm:px-8 sm:py-7">
-              <div className="flex items-start gap-3.5 rounded-2xl border border-[#e8e2d5] bg-[#faf8f3] p-4 sm:p-5">
-                <div className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-[#17243b] text-[#e8c77b]">
-                  <ShieldCheck className="size-5" />
-                </div>
-
-                <p
-                  id="cme-notice-description"
-                  className="text-[13px] leading-6 text-[#46536a] sm:text-sm"
-                >
-                  The <strong className="font-bold text-[#17243b]">CME Credit Point Certificate</strong> will be sent directly by the{" "}
-                  <strong className="font-bold text-[#17243b]">
-                    Telangana Medical Council
-                  </strong>.
-                </p>
-              </div>
-
-              <div className="mt-5">
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
-                  Official website
-                </p>
-
-                <a
-                  href="https://onlinetsmc.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#e8e4da] bg-white px-4 py-3 transition-colors hover:border-[#c5a76b] hover:bg-[#faf8f3]"
-                >
-                  <span className="truncate text-sm font-semibold text-[#17243b]">
-                    onlinetsmc.in
-                  </span>
-                  <ExternalLink className="size-4 shrink-0 text-[#a47c3d] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </div>
-
-              <Button
-                type="button"
-                onClick={() => {
-                  window.open(
-                    "https://onlinetsmc.in",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }}
-                className="mt-6 h-12 w-full rounded-xl bg-gradient-to-r from-[#17243b] to-[#304766] text-sm font-bold text-white shadow-lg shadow-[#17243b]/15 transition-all hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                Visit Telangana Medical Council
-                <ExternalLink className="ml-2 size-4" />
-              </Button>
-
-              <button
-                type="button"
-                onClick={handleCloseCmeNotice}
-                className="mt-3 h-10 w-full rounded-xl text-xs font-semibold text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#17243b]"
-              >
-                Continue to Certificate Portal
-              </button>
-
-              <p className="mt-3 text-center text-[10px] leading-5 text-slate-400">
-                This announcement is regarding CME credit points and is separate
-                from your NSICON participation certificates.
-              </p>
-            </div>
-          </section>
-        </div>
-      )}
-
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#142139]/95 text-white shadow-lg shadow-[#142139]/5 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
@@ -467,90 +297,91 @@ export default function DelegateDashboardPage() {
       </header>
 
       <div className="mx-auto max-w-[1320px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
+
         {/* Welcome section */}
         <section
-          className="portal-enter relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#17243b] via-[#1e304d] to-[#304766] text-white shadow-2xl shadow-[#17243b]/10"
+          className="portal-enter relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#17243b] via-[#1e304d] to-[#304766] text-white shadow-xl shadow-[#17243b]/10"
           style={{ animationDelay: "0ms" }}
         >
-          {/* Decorative elements */}
-          <div className="pointer-events-none absolute -right-24 -top-40 size-[440px] rounded-full border border-[#e8c77b]/10" />
-          <div className="pointer-events-none absolute -right-10 -top-24 size-[320px] rounded-full border border-[#e8c77b]/10" />
-          <div className="pointer-events-none absolute -bottom-36 right-[20%] size-[300px] rounded-full bg-[#d8b36b]/[0.06] blur-3xl" />
-
-          <div className="relative grid gap-9 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-center lg:p-11">
+          <div className="relative grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center">
+            {/* Welcome information */}
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c77b]/25 bg-[#e8c77b]/10 px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] text-[#f1dca9]">
-                <Sparkles className="size-3.5" />
-                YOUR CONFERENCE CREDENTIALS
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e8c77b]">
+                NSICON 2026 · 75th Annual Conference
+              </p>
 
-              <p className="mt-7 text-sm font-medium text-slate-300">
+              <p className="mt-3 text-sm text-slate-300">
                 Welcome back,
               </p>
 
-              <h1 className="mt-2 max-w-2xl break-words text-[32px] font-semibold leading-tight tracking-[-0.035em] sm:text-[42px] lg:text-[46px]">
+              <h1 className="mt-1 break-words text-2xl font-semibold tracking-tight sm:text-3xl">
                 {profile?.name ?? "Delegate"}
               </h1>
 
-              <p className="mt-4 max-w-xl text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-7">
-                Your certificates for the 75 th Annual Conference are ready.
-                Download your official certificates and keep them safe for
-                your records.
+              <p className="mt-2 max-w-xl text-[13px] leading-5 text-slate-300">
+                Your official NSICON 2026 certificates are available here.
+                View and download the certificates assigned to your registration.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-[#e8c77b]" />
-                  Verified delegate
-                </span>
+              {/* Event details */}
+              <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays className="size-3.5 text-[#e8c77b]" />
+                    9–13 December 2026
+                  </span>
 
-                <span className="inline-flex items-center gap-2">
-                  <LockKeyhole className="size-4 text-[#e8c77b]" />
-                  Secure access
-                </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="size-3.5 text-[#e8c77b]" />
+                    Ahmedabad, Gujarat
+                  </span>
+                </div>
 
-                <span className="inline-flex items-center gap-2">
-                  <CalendarDays className="size-4 text-[#e8c77b]" />
-                  8 – 13 December 2026
-                </span>
+                <p className="leading-5">
+                  <span className="font-semibold text-white">Venue:</span>{" "}
+                  The Forum - Celebration and Convention, Ahmedabad
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
+                  <span>PCO: OrangeRose Consulting LLP</span>
+                  <a
+                    href="mailto:nsicon2026@gmail.com"
+                    className="text-[#e8c77b] transition-colors hover:text-white"
+                  >
+                    nsicon2026@gmail.com
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Progress panel */}
-            <div className="rounded-[22px] border border-white/10 bg-white/[0.07] p-5 shadow-inner shadow-white/[0.03] backdrop-blur-md sm:p-6">
-              <div className="flex items-center justify-between gap-3">
+            {/* Compact certificate progress */}
+            <div className="rounded-xl border border-white/10 bg-white/[0.06] p-4">
+              <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-semibold text-white">
                     Certificate progress
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-slate-400">
                     Your download overview
                   </p>
                 </div>
 
-                <div className="grid size-10 place-items-center rounded-xl bg-[#e8c77b]/10 text-[#e8c77b]">
-                  <Award className="size-5" />
-                </div>
+                <Award className="size-5 text-[#e8c77b]" />
               </div>
 
-              <div className="mt-6 flex items-end justify-between gap-3">
-                <div>
-                  <p className="text-[38px] font-semibold leading-none tracking-tight tabular-nums text-white">
-                    {Math.round(progress)}
-                    <span className="ml-1 text-lg text-[#e8c77b]">%</span>
-                  </p>
-                  <p className="mt-2 text-xs text-slate-400">
-                    Completion
-                  </p>
-                </div>
+              <div className="mt-5 flex items-end justify-between gap-3">
+                <p className="text-3xl font-semibold leading-none tabular-nums text-white">
+                  {Math.round(progress)}
+                  <span className="ml-0.5 text-base text-[#e8c77b]">%</span>
+                </p>
 
-                <p className="pb-1 text-right text-xs tabular-nums text-slate-300">
-                  {downloaded} of {certificates.length} downloaded
+                <p className="text-right text-[11px] text-slate-300">
+                  {downloaded} / {certificates.length} downloaded
                 </p>
               </div>
 
               <div
-                className="mt-5 h-2 overflow-hidden rounded-full bg-white/10"
+                className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={certificates.length}
@@ -558,28 +389,22 @@ export default function DelegateDashboardPage() {
                 aria-label="Certificates downloaded"
               >
                 <div
-                  className="portal-progress h-full rounded-full bg-gradient-to-r from-[#b98a3f] via-[#e8c77b] to-[#f5e4b7] transition-[width] duration-700"
+                  className="portal-progress h-full rounded-full bg-gradient-to-r from-[#b98a3f] to-[#f5e4b7] transition-[width] duration-700"
                   style={{ width: `${progress}%` }}
                 />
               </div>
 
-              <div className="mt-6 grid grid-cols-3 divide-x divide-white/10">
+              <div className="mt-4 grid grid-cols-3 divide-x divide-white/10">
                 {[
                   { label: "Available", value: certificates.length },
                   { label: "Downloaded", value: downloaded },
                   { label: "Remaining", value: remaining },
-                ].map((item, index) => (
-                  <div
-                    key={item.label}
-                    className="px-3 first:pl-0 last:pr-0"
-                  >
-                    <p
-                      className={`text-2xl font-semibold tabular-nums sm:text-[28px] ${index === 1 ? "text-[#f0d99e]" : "text-white"
-                        }`}
-                    >
+                ].map((item) => (
+                  <div key={item.label} className="px-2 first:pl-0 last:pr-0">
+                    <p className="text-lg font-semibold tabular-nums text-white">
                       {item.value}
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
+                    <p className="mt-0.5 text-[10px] text-slate-400">
                       {item.label}
                     </p>
                   </div>
@@ -587,9 +412,8 @@ export default function DelegateDashboardPage() {
               </div>
             </div>
           </div>
-
-          <div className="h-[3px] bg-gradient-to-r from-transparent via-[#d8b36b]/80 to-transparent" />
         </section>
+
 
         {/* Main content */}
         <section className="mt-8 grid items-start gap-7 lg:grid-cols-[290px_minmax(0,1fr)] xl:gap-9">
