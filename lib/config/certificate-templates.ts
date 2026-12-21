@@ -86,5 +86,6 @@ export const CERTIFICATE_TEMPLATES: Record<
     fileName: "gmcCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 };

@@ -47,7 +47,10 @@ export const CERTIFICATES = [
     name: "GMC Certificate",
     description: "Certificate for GMC participation at NSICON 2026.",
     requiresPaperTitle: false,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the paper title",
   },
+  
 ] as const satisfies readonly CertificateConfig[];
 
 // ============================================================
