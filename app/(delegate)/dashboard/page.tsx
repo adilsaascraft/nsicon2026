@@ -493,7 +493,7 @@ export default function DelegateDashboardPage() {
               </h1>
 
               <p className="mt-4 max-w-xl text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-7">
-                Your certificates for the th Annual Conference are ready.
+                Your certificates for the 75 th Annual Conference are ready.
                 Download your official certificates and keep them safe for
                 your records.
               </p>
@@ -511,7 +511,7 @@ export default function DelegateDashboardPage() {
 
                 <span className="inline-flex items-center gap-2">
                   <CalendarDays className="size-4 text-[#e8c77b]" />
-                  3 – 6 December 2026
+                  8 – 13 December 2026
                 </span>
               </div>
             </div>
