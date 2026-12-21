@@ -328,7 +328,7 @@ function VerifyOtpContent() {
 
                 <div>
                   <p className="text-lg font-bold tracking-wide">
-                    AROICON 2026
+                    NSICON 2026
                   </p>
 
                   <p className="text-xs font-medium tracking-[0.2em] text-slate-400">
@@ -352,7 +352,7 @@ function VerifyOtpContent() {
 
                 <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">
                   Verify your registered contact details to securely access
-                  your official AROICON 2026 certificates.
+                  your official NSICON 2026 certificates.
                 </p>
               </div>
             </div>
@@ -390,7 +390,7 @@ function VerifyOtpContent() {
               </div>
 
               <div>
-                <p className="font-bold text-slate-900">AROICON 2026</p>
+                <p className="font-bold text-slate-900">NSICON 2026</p>
 
                 <p className="text-[10px] font-semibold tracking-[0.18em] text-slate-500">
                   CERTIFICATE PORTAL
@@ -591,7 +591,7 @@ function VerifyOtpContent() {
               <div className="flex items-center justify-center gap-2 sm:justify-start">
                 <Award className="size-4 text-[#e4c47f]" />
                 <p className="text-sm font-semibold tracking-wide">
-                  AROICON 2026
+                  NSICON 2026
                 </p>
               </div>
               <p className="mt-1 text-xs text-slate-400">
@@ -609,7 +609,7 @@ function VerifyOtpContent() {
             </div>
           </div>
           <div className="border-t border-white/[0.07] px-6 py-2 text-center text-[11px] text-slate-500">
-            © 2026 AROICON. All rights reserved.
+            © 2026 NSICON. All rights reserved.
           </div>
         </footer>
       </div>

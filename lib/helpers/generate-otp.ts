@@ -88,7 +88,7 @@ export function hashOTP(
 
   return createHmac("sha256", getOTPSecret())
     .update(
-      `AROICON-2026:OTP:${normalizedIdentifier}:${otp}`
+      `NSICON-2026:OTP:${normalizedIdentifier}:${otp}`
     )
     .digest("hex");
 }

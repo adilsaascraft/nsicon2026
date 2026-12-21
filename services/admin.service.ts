@@ -1,4 +1,4 @@
-const ADMIN_KEY = "aroicon_admin_key";
+const ADMIN_KEY = "nsicon_admin_key";
 
 export function getAdminKey() {
   if (typeof window === "undefined") return null;

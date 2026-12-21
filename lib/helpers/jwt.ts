@@ -8,8 +8,8 @@ import jwt, {
 // CONFIGURATION
 // ============================================================
 
-const JWT_ISSUER = "aroicon-2026";
-const JWT_AUDIENCE = "aroicon-2026-delegate";
+const JWT_ISSUER = "nsicon-2026";
+const JWT_AUDIENCE = "nsicon-2026-delegate";
 const JWT_ALGORITHM = "HS256";
 
 const DEFAULT_JWT_EXPIRY = "7d";

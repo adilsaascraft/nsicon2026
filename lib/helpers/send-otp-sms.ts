@@ -91,7 +91,7 @@ export async function sendOTPSMS({
 
   // Must match the approved DLT template exactly.
   const message =
-    `Login OTP for AROICON 2026 Registration is ${otp}. ` +
+    `Login OTP for NSICON 2026 Registration is ${otp}. ` +
     "Do not share this OTP to anyone for security reasons. - SaaScraft Studio";
 
   const params = new URLSearchParams({

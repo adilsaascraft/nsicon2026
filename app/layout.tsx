@@ -4,7 +4,7 @@ import { Providers } from "@/components/providers";
 import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-export const metadata: Metadata = { title: "AROICON 2026 | Certificate Portal", description: "Official AROICON 2026 certificate download portal." };
+export const metadata: Metadata = { title: "NSICON 2026 | Certificate Portal", description: "Official NSICON 2026 certificate download portal." };
 export default function RootLayout({ children }: LayoutProps<"/">) {
- return <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col"><Providers>{children}</Providers></body></html>;
+  return <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col"><Providers>{children}</Providers></body></html>;
 }

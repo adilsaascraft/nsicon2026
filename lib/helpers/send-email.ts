@@ -23,7 +23,7 @@ interface SendEmailOptions {
 // CONFIGURATION
 // ============================================================
 
-const DEFAULT_SENDER_NAME = "AROICON 2026";
+const DEFAULT_SENDER_NAME = "NSICON 2026";
 
 function getEmailClient() {
   const url = process.env.ZEPTO_URL?.trim();

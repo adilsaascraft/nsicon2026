@@ -353,7 +353,7 @@ export function AdminDashboard() {
 
             <div>
               <p className="text-base font-extrabold tracking-wide text-[#142139]">
-                AROICON 2026
+                NSICON 2026
               </p>
               <p className="mt-0.5 text-[10px] font-bold tracking-[0.24em] text-[#b98a3f]">
                 ADMIN CONSOLE
@@ -758,7 +758,7 @@ export function AdminDashboard() {
 
                 <p className="mt-1 text-sm text-slate-500">
                   {modal === "import"
-                    ? "Upload the organizer CSV with all 12 certificate permission columns."
+                    ? "Upload the organizer CSV with all  certificate permission columns."
                     : "Delegate information and certificate eligibility."}
                 </p>
               </div>
@@ -922,8 +922,8 @@ export function AdminDashboard() {
                       <div
                         key={certificate.key}
                         className={`rounded-2xl border p-4 transition-colors ${certs[certificate.key]?.isEligible
-                            ? "border-[#d8bd86] bg-[#faf6ed]"
-                            : "border-[#e8e3d9] bg-white"
+                          ? "border-[#d8bd86] bg-[#faf6ed]"
+                          : "border-[#e8e3d9] bg-white"
                           }`}
                       >
                         <label className="flex cursor-pointer items-start gap-3">

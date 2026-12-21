@@ -52,7 +52,7 @@ const COMING_SOON_CERTIFICATES = [
     icon: Trophy,
   },
   {
-    title: "Participated in AROICON 2026 National Quiz Competition",
+    title: "Participated in NSICON 2026 National Quiz Competition",
     icon: Award,
   },
   {

@@ -1,4 +1,4 @@
-# AROICON 2026 frontend implementation
+# NSICON 2026 frontend implementation
 
 ## Frontend routes
 - `/login` — delegate email/mobile OTP login (existing page)
@@ -31,7 +31,7 @@
 
 ## Frontend storage
 - Delegate JWT remains in `localStorage` using the existing `delegate_access_token` key.
-- Admin key is stored in `sessionStorage` under `aroicon_admin_key` and sent as `x-admin-key`.
+- Admin key is stored in `sessionStorage` under `nsicon_admin_key` and sent as `x-admin-key`.
 
 ## CSV import format
 The CSV must include `name`, `email`, and all 12 certificate-key columns from `lib/config/certificates.ts`. Certificate permission cells must use the boolean format expected by the import API.

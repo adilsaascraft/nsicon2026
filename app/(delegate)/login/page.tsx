@@ -17,15 +17,15 @@ import {
   Mail,
   ShieldCheck,
   Sparkles,
-  Clock3,
-  GraduationCap,
-  Users,
-  Gavel,
-  Presentation,
-  Trophy,
-  FileText,
-  BadgeCheck,
-  Medal,
+  // Clock3,
+  // GraduationCap,
+  // Users,
+  // Gavel,
+  // Presentation,
+  // Trophy,
+  // FileText,
+  // BadgeCheck,
+  // Medal,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -175,274 +175,9 @@ export default function LoginPage() {
         <div className="relative flex w-full max-w-6xl flex-col gap-5">
 
 
-          {/* CERTIFICATE ANNOUNCEMENT + DIALOG */}
+          {/* CERTIFICATE ANNOUNCEMENT + DIALOG If need take from bottom*/}
 
-          <Dialog>
-            {/* CERTIFICATE ANNOUNCEMENT */}
-            <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[#e8e1d2] bg-[#faf9f6] p-3.5 sm:p-4">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142139] text-[#e8c77b]">
-                  <Award className="size-5" />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-900 sm:text-base">
-                    Looking for your AROICON 2026 certificate?
-                  </p>
-
-                  <p className="mt-1 text-xs font-medium leading-5 text-slate-600 sm:text-sm">
-                    Check which certificates are available for download and which
-                    categories will be released soon.
-                  </p>
-                </div>
-              </div>
-
-              <DialogTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-9 shrink-0 rounded-lg border-[#d9c9a5] bg-white px-3 text-xs font-semibold text-[#142139] hover:bg-[#f5f0e5]"
-                  />
-                }
-              >
-                Certificate List
-                <ArrowRight className="ml-1 size-3.5" />
-              </DialogTrigger>
-            </div>
-
-            <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border-0 bg-[#f8f8f6] p-0 sm:max-w-4xl">
-              {/* HEADER */}
-              <div className="relative shrink-0 overflow-hidden bg-[#142139] px-5 py-6 text-white sm:px-7 sm:py-7">
-                <div className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full border border-white/10" />
-                <div className="pointer-events-none absolute -right-5 -top-16 size-44 rounded-full border border-white/10" />
-
-                <DialogHeader className="relative z-10 gap-2 pr-8">
-                  <div className="flex items-center gap-2 text-[#e8c77b]">
-                    <Award className="size-5" />
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em]">
-                      AROICON 2026
-                    </span>
-                  </div>
-
-                  <DialogTitle className="text-xl font-bold text-white sm:text-2xl">
-                    Certificate Categories
-                  </DialogTitle>
-
-                  <DialogDescription className="max-w-xl text-sm leading-6 text-slate-300">
-                    Explore the certificate categories currently listed in the portal.
-                    Individual download availability depends on your eligibility.
-                  </DialogDescription>
-                </DialogHeader>
-
-                <div className="relative z-10 mt-5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
-                    <CheckCircle2 className="size-3.5" />
-                    14 Available
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
-                    <Clock3 className="size-3.5" />
-                    2 Coming Soon
-                  </span>
-                </div>
-              </div>
-
-              {/* SCROLLABLE CONTENT */}
-              <div className="@container min-h-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-7 sm:py-6">
-
-                {/* AVAILABLE CERTIFICATES */}
-                <section>
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="size-2 rounded-full bg-emerald-500" />
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Available for Download
-                    </h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 @[36rem]:grid-cols-2 @[56rem]:grid-cols-3">
-                    {[
-                      {
-                        title: "Faculty Participation",
-                        description:
-                          "Certificate of participation for faculty members.",
-                        icon: GraduationCap,
-                      },
-                      {
-                        title: "Delegate Participation",
-                        description:
-                          "Certificate of participation for delegates.",
-                        icon: Users,
-                      },
-                      {
-                        title: "Judge – Oral & Poster",
-                        description:
-                          "Certificate of appreciation for judges who reviewed oral and poster presentations.",
-                        icon: Gavel,
-                      },
-                      {
-                        title: "AROICON 2026 National Quiz Competition",
-                        description:
-                          "Certificate acknowledging participation in the AROICON 2026 National Quiz Competition.",
-                        icon: Trophy,
-                      },
-                      {
-                        title: "Poster Proffered Paper",
-                        description:
-                          "Certificate for presenting a poster proffered paper. Paper title included.",
-                        icon: FileText,
-                      },
-                      {
-                        title: "Oral Proffered Paper",
-                        description:
-                          "Certificate for presenting an oral proffered paper. Paper title included.",
-                        icon: Presentation,
-                      },
-                      {
-                        title: "Faculty – Breast Contouring Workshop",
-                        description:
-                          "Certificate of appreciation for faculty participation in the Breast Contouring Workshop.",
-                        icon: GraduationCap,
-                      },
-                      {
-                        title: "Delegate – Breast Contouring Workshop",
-                        description:
-                          "Certificate of participation as a delegate in the Breast Contouring Workshop.",
-                        icon: Users,
-                      },
-                      {
-                        title: "YROF 2026 Shark Tank Session",
-                        description:
-                          "Certificate for participating and pitching in the YROF 2026 Shark Tank Session.",
-                        icon: Trophy,
-                      },
-                      {
-                        title: "Best Proffered Paper for Members (40 - 50 years)",
-                        description:
-                          "Certificate recognizing the Best Proffered Paper for members aged 40 to 50 years. Paper title included.",
-                        icon: Award,
-                      },
-                      {
-                        title: "Best Proffered Paper for Members (under 40 years)",
-                        description:
-                          "Certificate recognizing the Best Proffered Paper for members under 40 years. Paper title included.",
-                        icon: Award,
-                      },
-                      {
-                        title: "Dr. K. T. Bhowmik Young Doctor Award",
-                        description:
-                          "Certificate recognizing the recipient of the Dr. K. T. Bhowmik Young Doctor Award. Paper title included.",
-                        icon: Award,
-                      },
-                      {
-                        title: "Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal",
-                        description:
-                          "Certificate recognizing the recipient of the Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal. Paper title included.",
-                        icon: Medal,
-                      },
-                      {
-                        title: "Gold Medal Medical Physics under 40 years",
-                        description:
-                          "Certificate recognizing the Gold Medal in Medical Physics for members under 40 years. Paper title included.",
-                        icon: Medal,
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-
-                      return (
-                        <div
-                          key={item.title}
-                          className="flex min-w-0 items-start gap-3 rounded-xl border border-emerald-200/80 bg-white p-3.5"
-                        >
-                          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-                            <Icon className="size-5" />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <p className="break-words text-sm font-semibold leading-5 text-slate-900">
-                              {item.title}
-                            </p>
-
-                            <p className="mt-1 text-xs leading-5 text-slate-500">
-                              {item.description}
-                            </p>
-
-                            <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
-                              <BadgeCheck className="size-3" />
-                              Available
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                {/* COMING SOON CERTIFICATES */}
-                <section>
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="size-2 rounded-full bg-amber-500" />
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Coming Soon
-                    </h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 @[36rem]:grid-cols-2 @[56rem]:grid-cols-3">
-                    {[
-                      {
-                        title: "Faculty – ADCO Pre-Conference Workshop",
-                        description:
-                          "Faculty certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
-                        icon: GraduationCap,
-                      },
-                      {
-                        title: "Delegate – ADCO Pre-Conference Workshop",
-                        description:
-                          "Delegate certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
-                        icon: Users,
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-
-                      return (
-                        <div
-                          key={item.title}
-                          className="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5"
-                        >
-                          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f2f0eb] text-[#142139]">
-                            <Icon className="size-5" />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <p className="break-words text-sm font-semibold leading-5 text-slate-800">
-                              {item.title}
-                            </p>
-
-                            <p className="mt-1 text-xs leading-5 text-slate-500">
-                              {item.description}
-                            </p>
-
-                            <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
-                              <Clock3 className="size-3" />
-                              Coming Soon
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              </div>
-
-              {/* FOOTER */}
-              <DialogFooter className="shrink-0 border-t border-slate-200 bg-white px-5 py-3 sm:px-7">
-                <p className="text-center text-xs leading-5 text-slate-500 sm:text-left">
-                  ADCO Pre-Conference Workshop certificates will be available soon.
-                </p>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+          
 
 
 
@@ -466,7 +201,7 @@ export default function LoginPage() {
                   </div>
 
                   <div>
-                    <p className="text-lg font-bold tracking-wide">AROICON 2026</p>
+                    <p className="text-lg font-bold tracking-wide">NSICON 2026</p>
                     <p className="text-xs font-medium tracking-[0.2em] text-slate-400">
                       CERTIFICATE PORTAL
                     </p>
@@ -487,7 +222,7 @@ export default function LoginPage() {
                   </h1>
 
                   <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">
-                    Access your official AROICON 2026 certificates in one place.
+                    Access your official NSICON 2026 certificates in one place.
                     Sign in securely and download your certificates whenever you
                     need them.
                   </p>
@@ -530,7 +265,7 @@ export default function LoginPage() {
                 </div>
 
                 <div>
-                  <p className="font-bold text-slate-900">AROICON 2026</p>
+                  <p className="font-bold text-slate-900">NSICON 2026</p>
                   <p className="text-[10px] font-semibold tracking-[0.18em] text-slate-500">
                     CERTIFICATE PORTAL
                   </p>
@@ -778,3 +513,283 @@ export default function LoginPage() {
     </>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// <Dialog>
+  {/* CERTIFICATE ANNOUNCEMENT */}
+  {/* <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[#e8e1d2] bg-[#faf9f6] p-3.5 sm:p-4">
+    <div className="flex min-w-0 items-center gap-3">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142139] text-[#e8c77b]">
+        <Award className="size-5" />
+      </div>
+
+      <div className="min-w-0">
+        <p className="text-sm font-bold text-slate-900 sm:text-base">
+          Looking for your NSICON 2026 certificate?
+        </p>
+
+        <p className="mt-1 text-xs font-medium leading-5 text-slate-600 sm:text-sm">
+          Check which certificates are available for download and which
+          categories will be released soon.
+        </p>
+      </div>
+    </div>
+
+    <DialogTrigger
+      render={
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-9 shrink-0 rounded-lg border-[#d9c9a5] bg-white px-3 text-xs font-semibold text-[#142139] hover:bg-[#f5f0e5]"
+        />
+      }
+    >
+      Certificate List
+      <ArrowRight className="ml-1 size-3.5" />
+    </DialogTrigger>
+  </div>
+
+  <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border-0 bg-[#f8f8f6] p-0 sm:max-w-4xl"> */}
+    {/* HEADER */}
+    {/* <div className="relative shrink-0 overflow-hidden bg-[#142139] px-5 py-6 text-white sm:px-7 sm:py-7">
+      <div className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full border border-white/10" />
+      <div className="pointer-events-none absolute -right-5 -top-16 size-44 rounded-full border border-white/10" />
+
+      <DialogHeader className="relative z-10 gap-2 pr-8">
+        <div className="flex items-center gap-2 text-[#e8c77b]">
+          <Award className="size-5" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em]">
+            NSICON 2026
+          </span>
+        </div>
+
+        <DialogTitle className="text-xl font-bold text-white sm:text-2xl">
+          Certificate Categories
+        </DialogTitle>
+
+        <DialogDescription className="max-w-xl text-sm leading-6 text-slate-300">
+          Explore the certificate categories currently listed in the portal.
+          Individual download availability depends on your eligibility.
+        </DialogDescription>
+      </DialogHeader>
+
+      <div className="relative z-10 mt-5 flex flex-wrap gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+          <CheckCircle2 className="size-3.5" />
+          14 Available
+        </span>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
+          <Clock3 className="size-3.5" />
+          2 Coming Soon
+        </span>
+      </div>
+    </div> */}
+
+    {/* SCROLLABLE CONTENT */}
+    {/* <div className="@container min-h-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-7 sm:py-6"> */}
+
+      {/* AVAILABLE CERTIFICATES */}
+      {/* <section>
+        <div className="mb-3 flex items-center gap-2">
+          <div className="size-2 rounded-full bg-emerald-500" />
+          <h3 className="text-sm font-bold text-slate-900">
+            Available for Download
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 @[36rem]:grid-cols-2 @[56rem]:grid-cols-3">
+          {[
+            {
+              title: "Faculty Participation",
+              description:
+                "Certificate of participation for faculty members.",
+              icon: GraduationCap,
+            },
+            {
+              title: "Delegate Participation",
+              description:
+                "Certificate of participation for delegates.",
+              icon: Users,
+            },
+            {
+              title: "Judge – Oral & Poster",
+              description:
+                "Certificate of appreciation for judges who reviewed oral and poster presentations.",
+              icon: Gavel,
+            },
+            {
+              title: "NSICON 2026 National Quiz Competition",
+              description:
+                "Certificate acknowledging participation in the NSICON 2026 National Quiz Competition.",
+              icon: Trophy,
+            },
+            {
+              title: "Poster Proffered Paper",
+              description:
+                "Certificate for presenting a poster proffered paper. Paper title included.",
+              icon: FileText,
+            },
+            {
+              title: "Oral Proffered Paper",
+              description:
+                "Certificate for presenting an oral proffered paper. Paper title included.",
+              icon: Presentation,
+            },
+            {
+              title: "Faculty – Breast Contouring Workshop",
+              description:
+                "Certificate of appreciation for faculty participation in the Breast Contouring Workshop.",
+              icon: GraduationCap,
+            },
+            {
+              title: "Delegate – Breast Contouring Workshop",
+              description:
+                "Certificate of participation as a delegate in the Breast Contouring Workshop.",
+              icon: Users,
+            },
+            {
+              title: "YROF 2026 Shark Tank Session",
+              description:
+                "Certificate for participating and pitching in the YROF 2026 Shark Tank Session.",
+              icon: Trophy,
+            },
+            {
+              title: "Best Proffered Paper for Members (40 - 50 years)",
+              description:
+                "Certificate recognizing the Best Proffered Paper for members aged 40 to 50 years. Paper title included.",
+              icon: Award,
+            },
+            {
+              title: "Best Proffered Paper for Members (under 40 years)",
+              description:
+                "Certificate recognizing the Best Proffered Paper for members under 40 years. Paper title included.",
+              icon: Award,
+            },
+            {
+              title: "Dr. K. T. Bhowmik Young Doctor Award",
+              description:
+                "Certificate recognizing the recipient of the Dr. K. T. Bhowmik Young Doctor Award. Paper title included.",
+              icon: Award,
+            },
+            {
+              title: "Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal",
+              description:
+                "Certificate recognizing the recipient of the Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal. Paper title included.",
+              icon: Medal,
+            },
+            {
+              title: "Gold Medal Medical Physics under 40 years",
+              description:
+                "Certificate recognizing the Gold Medal in Medical Physics for members under 40 years. Paper title included.",
+              icon: Medal,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.title}
+                className="flex min-w-0 items-start gap-3 rounded-xl border border-emerald-200/80 bg-white p-3.5"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                  <Icon className="size-5" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="break-words text-sm font-semibold leading-5 text-slate-900">
+                    {item.title}
+                  </p>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {item.description}
+                  </p>
+
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                    <BadgeCheck className="size-3" />
+                    Available
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section> */}
+
+      {/* COMING SOON CERTIFICATES */}
+      {/* <section>
+        <div className="mb-3 flex items-center gap-2">
+          <div className="size-2 rounded-full bg-amber-500" />
+          <h3 className="text-sm font-bold text-slate-900">
+            Coming Soon
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 @[36rem]:grid-cols-2 @[56rem]:grid-cols-3">
+          {[
+            {
+              title: "Faculty – ADCO Pre-Conference Workshop",
+              description:
+                "Faculty certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
+              icon: GraduationCap,
+            },
+            {
+              title: "Delegate – ADCO Pre-Conference Workshop",
+              description:
+                "Delegate certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
+              icon: Users,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.title}
+                className="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f2f0eb] text-[#142139]">
+                  <Icon className="size-5" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="break-words text-sm font-semibold leading-5 text-slate-800">
+                    {item.title}
+                  </p>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {item.description}
+                  </p>
+
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                    <Clock3 className="size-3" />
+                    Coming Soon
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div> */}
+
+    {/* FOOTER */}
+    {/* <DialogFooter className="shrink-0 border-t border-slate-200 bg-white px-5 py-3 sm:px-7">
+      <p className="text-center text-xs leading-5 text-slate-500 sm:text-left">
+        ADCO Pre-Conference Workshop certificates will be available soon.
+      </p>
+    </DialogFooter>
+  </DialogContent>
+</Dialog> */}

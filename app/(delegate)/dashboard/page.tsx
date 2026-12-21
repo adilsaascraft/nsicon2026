@@ -249,7 +249,7 @@ export default function DelegateDashboardPage() {
 
           <div className="text-center">
             <p className="text-sm font-bold tracking-[0.12em] text-[#17243b]">
-              AROICON 2026
+              NSICON 2026
             </p>
             <div className="mt-3 flex items-center gap-2 text-xs text-slate-500">
               <Loader2 className="size-3.5 animate-spin" />
@@ -408,7 +408,7 @@ export default function DelegateDashboardPage() {
 
               <p className="mt-3 text-center text-[10px] leading-5 text-slate-400">
                 This announcement is regarding CME credit points and is separate
-                from your AROICON participation certificates.
+                from your NSICON participation certificates.
               </p>
             </div>
           </section>
@@ -425,7 +425,7 @@ export default function DelegateDashboardPage() {
 
             <div className="min-w-0">
               <p className="truncate text-[15px] font-bold tracking-[0.07em]">
-                AROICON <span className="text-[#e8c77b]">2026</span>
+                NSICON <span className="text-[#e8c77b]">2026</span>
               </p>
               <p className="mt-0.5 text-[11px] font-medium tracking-[0.08em] text-slate-400">
                 OFFICIAL CERTIFICATE PORTAL
@@ -493,7 +493,7 @@ export default function DelegateDashboardPage() {
               </h1>
 
               <p className="mt-4 max-w-xl text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-7">
-                Your certificates for the 46th Annual Conference are ready.
+                Your certificates for the th Annual Conference are ready.
                 Download your official certificates and keep them safe for
                 your records.
               </p>

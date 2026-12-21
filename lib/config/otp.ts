@@ -1,6 +1,6 @@
 
 /**
- * AROICON 2026
+ * NSICON 2026
  * Central OTP Configuration
  *
  * Keep all OTP-related limits and durations here.

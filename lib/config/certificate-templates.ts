@@ -45,10 +45,10 @@ const APPRECIATION_NAME: CertificateNamePosition = {
 
 const PRESENTATION_NAME: CertificateNamePosition = {
   centerX: 430,
-  y: 340,
+  y: 270,
   maxWidth: 480,
-  fontSize: 30,
-  minFontSize: 18,
+  fontSize: 20,
+  minFontSize: 16,
 };
 
 const PRESENTATION_PAPER_TITLE: CertificatePaperTitlePosition = {
@@ -61,125 +61,30 @@ const PRESENTATION_PAPER_TITLE: CertificatePaperTitlePosition = {
 };
 
 // ============================================================
-// CERTIFICATE PDF TEMPLATES — 16 CERTIFICATES
+// NSICON 2026 CERTIFICATE PDF TEMPLATES — 3 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATE_TEMPLATES: Record<
   CertificateKey,
   CertificateTemplateConfig
 > = {
-  adcoFaculty: {
-    fileName: "adcoFaculty.pdf",
-    layout: "appreciation",
-    name: {
-      centerX: 430,
-      y: 332,
-      maxWidth: 480,
-      fontSize: 30,
-      minFontSize: 18,
-    },
-  },
-
-  adcoDelegate: {
-    fileName: "adcoDelegate.pdf",
-    layout: "appreciation",
-    name: {
-      centerX: 430,
-      y: 332,
-      maxWidth: 480,
-      fontSize: 30,
-      minFontSize: 18,
-    },
-  },
-
-  oralPosterJudge: {
-    fileName: "oralPosterJudge.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  breastContouringFaculty: {
-    fileName: "breastContouringFaculty.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  breastContouringDelegate: {
-    fileName: "breastContouringDelegate.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  yrofSharkTank: {
-    fileName: "yrofSharkTank.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  nationalQuiz: {
-    fileName: "nationalQuiz.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  facultyParticipation: {
-    fileName: "facultyParticipation.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  delegateParticipation: {
-    fileName: "delegateParticipation.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
-
-  posterProfferedPaper: {
-    fileName: "posterProfferedPaper.pdf",
+  posterPresentationCertificate: {
+    fileName: "posterPresentationCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
     paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 
-  oralProfferedPaper: {
-    fileName: "oralProfferedPaper.pdf",
+  paperPresentationCertificate: {
+    fileName: "paperPresentationCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
     paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 
-  bestProfferedPaperMembers4050: {
-    fileName: "bestProfferedPaperMembers4050.pdf",
+  gmcCertificate: {
+    fileName: "gmcCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
-  },
-
-  bestProfferedPaperMembersUnder40: {
-    fileName: "bestProfferedPaperMembersUnder40.pdf",
-    layout: "presentation",
-    name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
-  },
-
-  drKTBhowmikYoungDoctorAward: {
-    fileName: "drKTBhowmikYoungDoctorAward.pdf",
-    layout: "presentation",
-    name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
-  },
-
-  drMCPantDrMSGujralGoldMedal: {
-    fileName: "drMCPantDrMSGujralGoldMedal.pdf",
-    layout: "presentation",
-    name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
-  },
-
-  goldMedalMedicalPhysicsUnder40: {
-    fileName: "goldMedalMedicalPhysicsUnder40.pdf",
-    layout: "presentation",
-    name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 };

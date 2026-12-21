@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
       toast.success("Admin access verified.");
       router.replace("/admin/dashboard");
     } catch (error) {
-      sessionStorage.removeItem("aroicon_admin_key");
+      sessionStorage.removeItem("nsicon_admin_key");
       toast.error(
         error instanceof Error ? error.message : "Unable to login."
       );
@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
 
             <div className="mt-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#b98a3f]">
-                AROICON 2026
+                NSICON 2026
               </p>
 
               <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#142139]">
