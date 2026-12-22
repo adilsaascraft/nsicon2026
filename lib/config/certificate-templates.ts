@@ -15,10 +15,20 @@ export interface CertificateNamePosition {
   minFontSize: number;
 }
 
+export interface CertificatePaperTitlePosition {
+  startX: number;
+  rightX: number;
+  firstLineY: number;
+  lineSpacing: number;
+  fontSize: number;
+  minFontSize: number;
+}
+
 export interface CertificateTemplateConfig {
   fileName: string;
   layout: CertificateLayout;
   name: CertificateNamePosition;
+  paperTitle?: CertificatePaperTitlePosition;
 }
 
 // ============================================================

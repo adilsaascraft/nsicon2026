@@ -17,14 +17,16 @@ export interface CertificateConfig {
   fileName: string;
   name: string;
   description: string;
-  requiresPaperTitle: false;
+  requiresPaperTitle: boolean;
+  titleLabel?: string;
+  titlePlaceholder?: string;
 }
 
 // ============================================================
 // CERTIFICATE CATEGORIES — 4 CERTIFICATES
 // ============================================================
 
-export const CERTIFICATES = [
+export const CERTIFICATES: readonly CertificateConfig[] = [
   {
     key: "eposterCertificate",
     fileName: "eposterCertificate.pdf",
@@ -36,7 +38,7 @@ export const CERTIFICATES = [
     key: "paperCertificate",
     fileName: "paperCertificate.pdf",
     name: "Paper Certificate",
-    description: "Certificate for paper persentation at NSICON 2026.",
+    description: "Certificate for paper presentation at NSICON 2026.",
     requiresPaperTitle: false,
   },
   {
@@ -53,7 +55,7 @@ export const CERTIFICATES = [
     description: "Certificate for SINNCON participation at NSICON 2026.",
     requiresPaperTitle: false,
   },
-] as const satisfies readonly CertificateConfig[];
+]
 
 // ============================================================
 // DERIVED TYPES
@@ -82,7 +84,9 @@ export function getCertificateByKey(key: string) {
 /**
  * Return the PDF filename for a certificate key.
  */
-export function getCertificateFileName(key: string): string | undefined {
+export function getCertificateFileName(
+  key: string
+): string | undefined {
   return getCertificateByKey(key)?.fileName;
 }
 
