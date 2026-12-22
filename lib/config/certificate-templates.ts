@@ -15,20 +15,10 @@ export interface CertificateNamePosition {
   minFontSize: number;
 }
 
-export interface CertificatePaperTitlePosition {
-  startX: number;
-  rightX: number;
-  firstLineY: number;
-  lineSpacing: number;
-  fontSize: number;
-  minFontSize: number;
-}
-
 export interface CertificateTemplateConfig {
   fileName: string;
   layout: CertificateLayout;
   name: CertificateNamePosition;
-  paperTitle?: CertificatePaperTitlePosition;
 }
 
 // ============================================================
@@ -37,10 +27,10 @@ export interface CertificateTemplateConfig {
 
 const APPRECIATION_NAME: CertificateNamePosition = {
   centerX: 430,
-  y: 318,
+  y: 270,
   maxWidth: 480,
-  fontSize: 30,
-  minFontSize: 18,
+  fontSize: 20,
+  minFontSize: 16,
 };
 
 const PRESENTATION_NAME: CertificateNamePosition = {
@@ -51,41 +41,35 @@ const PRESENTATION_NAME: CertificateNamePosition = {
   minFontSize: 16,
 };
 
-const PRESENTATION_PAPER_TITLE: CertificatePaperTitlePosition = {
-  startX: 141,
-  rightX: 790,
-  firstLineY: 282,
-  lineSpacing: 30,
-  fontSize: 15,
-  minFontSize: 10,
-};
-
 // ============================================================
-// NSICON 2026 CERTIFICATE PDF TEMPLATES — 3 CERTIFICATES
+// NSICON 2026 CERTIFICATE PDF TEMPLATES — 4 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATE_TEMPLATES: Record<
   CertificateKey,
   CertificateTemplateConfig
 > = {
-  posterPresentationCertificate: {
-    fileName: "posterPresentationCertificate.pdf",
+  eposterCertificate: {
+    fileName: "eposterCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 
-  paperPresentationCertificate: {
-    fileName: "paperPresentationCertificate.pdf",
+  paperCertificate: {
+    fileName: "paperCertificate.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
   },
 
-  gmcCertificate: {
-    fileName: "gmcCertificate.pdf",
-    layout: "presentation",
-    name: { ...PRESENTATION_NAME },
-    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  cmeCertificate: {
+    fileName: "cmeCertificate.pdf",
+    layout: "appreciation",
+    name: { ...APPRECIATION_NAME },
+  },
+
+  sinnconCertificate: {
+    fileName: "sinnconCertificate.pdf",
+    layout: "appreciation",
+    name: { ...APPRECIATION_NAME },
   },
 };

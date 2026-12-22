@@ -14,43 +14,45 @@
 
 export interface CertificateConfig {
   key: string;
+  fileName: string;
   name: string;
   description: string;
-  requiresPaperTitle: boolean;
-  titleLabel?: string;
-  titlePlaceholder?: string;
+  requiresPaperTitle: false;
 }
 
 // ============================================================
-// CERTIFICATE CATEGORIES — 3 CERTIFICATES
+// CERTIFICATE CATEGORIES — 4 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATES = [
   {
-    key: "posterPresentationCertificate",
-    name: "Poster Presentation Certificate",
-    description: "Certificate for presenting a poster at NSICON 2026.",
+    key: "eposterCertificate",
+    fileName: "eposterCertificate.pdf",
+    name: "E-Poster Certificate",
+    description: "Certificate for E-Poster participation at NSICON 2026.",
     requiresPaperTitle: false,
-    titleLabel: "Poster Title",
-    titlePlaceholder: "Enter the poster title",
   },
   {
-    key: "paperPresentationCertificate",
-    name: "Paper Presentation Certificate",
-    description: "Certificate for presenting a paper at NSICON 2026.",
+    key: "paperCertificate",
+    fileName: "paperCertificate.pdf",
+    name: "Paper Certificate",
+    description: "Certificate for paper persentation at NSICON 2026.",
     requiresPaperTitle: false,
-    titleLabel: "Paper Title",
-    titlePlaceholder: "Enter the paper title",
   },
   {
-    key: "gmcCertificate",
-    name: "GMC Certificate",
-    description: "Certificate for GMC participation at NSICON 2026.",
+    key: "cmeCertificate",
+    fileName: "cmeCertificate.pdf",
+    name: "CME Certificate",
+    description: "Certificate for CME participation at NSICON 2026.",
     requiresPaperTitle: false,
-    titleLabel: "Paper Title",
-    titlePlaceholder: "Enter the paper title",
   },
-  
+  {
+    key: "sinnconCertificate",
+    fileName: "sinnconCertificate.pdf",
+    name: "SINNCON Certificate",
+    description: "Certificate for SINNCON participation at NSICON 2026.",
+    requiresPaperTitle: false,
+  },
 ] as const satisfies readonly CertificateConfig[];
 
 // ============================================================
@@ -60,7 +62,7 @@ export const CERTIFICATES = [
 export type CertificateKey =
   (typeof CERTIFICATES)[number]["key"];
 
-export const CERTIFICATE_COUNT_EXPECTED = 3;
+export const CERTIFICATE_COUNT_EXPECTED = 4;
 
 export const CURRENT_CERTIFICATE_COUNT = CERTIFICATES.length;
 
@@ -72,14 +74,23 @@ export const CURRENT_CERTIFICATE_COUNT = CERTIFICATES.length;
  * Find a certificate configuration by its stable key.
  */
 export function getCertificateByKey(key: string) {
-  return CERTIFICATES.find((certificate) => certificate.key === key);
+  return CERTIFICATES.find(
+    (certificate) => certificate.key === key
+  );
 }
 
 /**
- * Check whether a certificate requires a paper/project title.
+ * Return the PDF filename for a certificate key.
  */
-export function certificateRequiresTitle(key: string): boolean {
-  return getCertificateByKey(key)?.requiresPaperTitle ?? false;
+export function getCertificateFileName(key: string): string | undefined {
+  return getCertificateByKey(key)?.fileName;
+}
+
+/**
+ * No certificate requires a paper/project title.
+ */
+export function certificateRequiresTitle(_key: string): boolean {
+  return false;
 }
 
 /**
@@ -95,7 +106,5 @@ export function getCertificatesRequiringTitle() {
  * Return all certificates that do not require a title.
  */
 export function getCertificatesWithoutTitle() {
-  return CERTIFICATES.filter(
-    (certificate) => !certificate.requiresPaperTitle
-  );
+  return CERTIFICATES;
 }
