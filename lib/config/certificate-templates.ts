@@ -77,9 +77,9 @@ export const CERTIFICATE_TEMPLATES: Record<
     name: { ...APPRECIATION_NAME },
   },
 
-  sinnconCertificate: {
-    fileName: "sinnconCertificate.pdf",
-    layout: "appreciation",
-    name: { ...APPRECIATION_NAME },
-  },
+  // sinnconCertificate: {
+  //   fileName: "sinnconCertificate.pdf",
+  //   layout: "appreciation",
+  //   name: { ...APPRECIATION_NAME },
+  // },
 };

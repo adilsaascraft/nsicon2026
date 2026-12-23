@@ -48,13 +48,13 @@ export const CERTIFICATES: readonly CertificateConfig[] = [
     description: "Certificate for CME participation at NSICON 2026.",
     requiresPaperTitle: false,
   },
-  {
-    key: "sinnconCertificate",
-    fileName: "sinnconCertificate.pdf",
-    name: "SINNCON Certificate",
-    description: "Certificate for SINNCON participation at NSICON 2026.",
-    requiresPaperTitle: false,
-  },
+  // {
+  //   key: "sinnconCertificate",
+  //   fileName: "sinnconCertificate.pdf",
+  //   name: "SINNCON Certificate",
+  //   description: "Certificate for SINNCON participation at NSICON 2026.",
+  //   requiresPaperTitle: false,
+  // },
 ]
 
 // ============================================================
